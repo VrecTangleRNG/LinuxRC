@@ -19,7 +19,7 @@ require("awful.autofocus")
 
 beautiful.init("/home/rectangle/.config/awesome/theme.lua")
 
-myscreen = awful.screen.focused().workarea
+myscreen = awful.screen.focused()
 awful.layout.layouts = {
     awful.layout.suit.floating,
     awful.layout.suit.tile,
@@ -78,13 +78,29 @@ local clientButtons = gears.table.join(
 
 
 --[[ Tags ]]--
-awful.screen.connect_for_each_screen(function(s)
-	awful.tag.add("Main", {
-		layout = awful.layout.layouts[2],
-		screen = s,
-		selected = true
-	})
-end)
+awful.tag.add("Main", {
+	layout = awful.layout.layouts[2],
+	screen = myscreen,
+	selected = true
+})
+
+
+--[[ Bar ]]--
+local arch = wibox.widget{
+	markup = '<span font="16" background="#080808" foreground="#1793D1"> 󰣇 </span>',
+	widget = wibox.widget.textbox,
+}
+local width, height = arch:get_preferred_size(myscreen)
+awful.wibar{
+	position = "top",
+	screen = myscreen,
+	height = width,
+	bg = beautiful.black,
+}
+:setup{
+	layout = wibox.layout.align.horizontal,
+	arch,
+}
 
 
 --[[ Window rules ]]--
@@ -94,7 +110,7 @@ awful.rules.rules = {
 		properties = {
 			x = 0,
 			y = 0,
-			width = myscreen.width,
+			width = myscreen.workarea.width,
 			maximized_vertical = true,
 			raise = true,
 			focus = true,
@@ -115,4 +131,12 @@ awful.rules.rules = {
 
 
 --[[ Signals ]]--
-
+arch:connect_signal("mouse::enter", function()
+	arch.markup = '<span font="16" background="#161616" foreground="#1793D1"> 󰣇 </span>'
+end)
+arch:connect_signal("mouse::leave", function()
+	arch.markup = '<span font="16" background="#080808" foreground="#1793D1"> 󰣇 </span>'
+end)
+arch:connect_signal("button::press", function()
+	naughty.notify{ text = "hello!", timeout = 2 }
+end)
