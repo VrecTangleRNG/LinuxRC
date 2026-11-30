@@ -6,6 +6,7 @@
 	"modkey" + "Mod1" + 'other key' -
 ]]--
 
+
 --[[ Standard awesome libraries ]]--
 local gears = require("gears")
 local awful = require("awful")
@@ -14,9 +15,10 @@ local beautiful = require("beautiful")
 local naughty = require("naughty")
 require("awful.autofocus")
 
+local menubar = require("menubar")
+
 
 --[[ Utility variables ]]--
-
 beautiful.init("/home/rectangle/.config/awesome/theme.lua")
 
 myscreen = awful.screen.focused()
@@ -66,7 +68,7 @@ local globalKeys = gears.table.join(
 root.keys(globalKeys)
 
 
---[[ Client bindings ]]--
+--[[ Client mouse bindings ]]--
 local clientButtons = gears.table.join(
 
 	-- Focus on mouse click
@@ -86,17 +88,17 @@ awful.tag.add("Main", {
 
 
 --[[ Bar ]]--
-local arch = wibox.widget{
-	markup = '<span font="16" background="#080808" foreground="#1793D1"> 󰣇 </span>',
-	widget = wibox.widget.textbox,
-}
+local arch = menubar.arch_logo(myscreen)
 local width, height = arch:get_preferred_size(myscreen)
+
 awful.wibar{
-	position = "top",
+	position = "bottom",
 	screen = myscreen,
-	height = width,
+	height = height,
 	bg = beautiful.black,
 }
+
+-- Set where each menu item belong
 :setup{
 	layout = wibox.layout.align.horizontal,
 	arch,
@@ -123,7 +125,6 @@ awful.rules.rules = {
 		rule = { type = "dialog" },
 		properties = {
 			floating = true,
-			titlebars_enabled = true,
 			placement = awful.placement.centered
 		}
 	},
@@ -131,12 +132,3 @@ awful.rules.rules = {
 
 
 --[[ Signals ]]--
-arch:connect_signal("mouse::enter", function()
-	arch.markup = '<span font="16" background="#161616" foreground="#1793D1"> 󰣇 </span>'
-end)
-arch:connect_signal("mouse::leave", function()
-	arch.markup = '<span font="16" background="#080808" foreground="#1793D1"> 󰣇 </span>'
-end)
-arch:connect_signal("button::press", function()
-	naughty.notify{ text = "hello!", timeout = 2 }
-end)
