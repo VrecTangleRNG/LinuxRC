@@ -7,16 +7,12 @@ local themes_path = gfs.get_themes_dir()
 local theme = {}
 
 --[[ My configs ]]--
-theme.font = "TerminessNerdFontMono Regular 14"
+theme.font = "TerminessNerdFontMono Regular 12"
 
 theme.black		= "#000000"
-theme.red		= "#FF0000"
-theme.green		= "#00FF00"
-theme.blue		= "#0000FF"
-theme.yellow	= "#FFFF00"
-theme.magenta	= "#FF00FF"
-theme.cyan		= "#00FFFF"
+theme.gray		= "#555555"
 theme.white		= "#FFFFFF"
+theme.arch_p	= "#1793D1"
 --[[ ---------- ]]--
 
 theme.bg_normal     = "#222222"

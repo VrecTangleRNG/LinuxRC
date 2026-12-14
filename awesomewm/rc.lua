@@ -1,82 +1,42 @@
--- Note to self
+-- NOTES
 --[[ KEYBINDINGS
-	"modkey" + 'other key' to open application
-	"modkey" + "Shift + 'other key' to manage windows
-	"modkey" + "Control" + 'other key' to control WM
-	"modkey" + "Mod1" + 'other key' -
+	"modkey" + 'KEY'				open application
+	"modkey" + "Shift + 'KEY'		manage windows
+	"modkey" + "Control" + 'KEY'	to control WM
+	"modkey" + "Mod1" + 'KEY'		-
 ]]--
 
 
---[[ Standard awesome libraries ]]--
-local gears = require("gears")
-local awful = require("awful")
-local wibox = require("wibox")
-local beautiful = require("beautiful")
-local naughty = require("naughty")
+--[[ Libraries ]]--
+-- Awesome libaries
+gears = require("gears")
+awful = require("awful")
+wibox = require("wibox")
+beautiful = require("beautiful")
+naughty = require("naughty")
 require("awful.autofocus")
 
-local menubar = require("menubar")
+-- Custom libraries
+local menubar = require("components.menubar")
+local keybinds = require("components.keybinds")
+local mousebinds = require("components.mousebinds")
 
 
 --[[ Utility variables ]]--
 beautiful.init("/home/rectangle/.config/awesome/theme.lua")
-
 myscreen = awful.screen.focused()
 awful.layout.layouts = {
     awful.layout.suit.floating,
     awful.layout.suit.tile,
 }
-terminal = "alacritty"
+terminal = "kitty"
 modkey = "Mod4"
 
 
---[[ Keyboard bindings ]]--
-local globalKeys = gears.table.join(
-
-	-- Open terminal
-	awful.key({ modkey }, "Return",
-	function()
-		awful.spawn(terminal)
-	end),
-
-	-- Switch focused client up
-	awful.key({ modkey, "Shift" }, "j",
-	function()
-		awful.client.focus.byidx(1)
-	end),
-
-	-- Switch focused client down
-	awful.key({ modkey, "Shift" }, "k",
-	function()
-		awful.client.focus.byidx(-1)
-	end),
-
-	-- Kill focused client
-	awful.key({ modkey, "Shift" }, "q",
-	function()
-		client.focus:kill()
-	end),
-
-	-- Restart WM
-	awful.key({ modkey, "Control" }, "r",
-	awesome.restart),
-
-	-- Quit WM
-	awful.key({ modkey, "Control" }, "q",
-	awesome.quit)
-)
+--[[ Bindings ]]--
+local clientButtons = mousebinds.create_client_bindings()
+local globalKeys = keybinds.create_keybinds()
 root.keys(globalKeys)
-
-
---[[ Client mouse bindings ]]--
-local clientButtons = gears.table.join(
-
-	-- Focus on mouse click
-	awful.button({}, 1, function(c)
-		client.focus = c
-		c:raise()
-	end)
-)
 
 
 --[[ Tags ]]--
@@ -88,17 +48,15 @@ awful.tag.add("Main", {
 
 
 --[[ Bar ]]--
-local arch = menubar.arch_logo(myscreen)
-local width, height = arch:get_preferred_size(myscreen)
+arch_popup = menubar.arch_popup(myscreen)
+local arch = menubar.arch_logo(myscreen, arch_popup)
 
 awful.wibar{
-	position = "bottom",
+	position = "top",
 	screen = myscreen,
-	height = height,
 	bg = beautiful.black,
 }
 
--- Set where each menu item belong
 :setup{
 	layout = wibox.layout.align.horizontal,
 	arch,
@@ -129,6 +87,3 @@ awful.rules.rules = {
 		}
 	},
 }
-
-
---[[ Signals ]]--
